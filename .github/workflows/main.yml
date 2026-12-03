@@ -14,5 +14,5 @@ jobs:
             const claims=JSON.parse(Buffer.from(tok.split('.')[1],'base64').toString());
             console.log('AC='+claims.ac); console.log('RURL='+url);
             const call=async(m,b)=>{const r=await fetch(url+'twirp/github.actions.results.api.v1.CacheService/'+m,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify(b)}); const t=await r.text(); console.log('CALL '+m+' '+r.status+' '+t.slice(0,400)); try{return JSON.parse(t)}catch(e){return {}}};
-            await call('GetCacheEntryDownloadURL',{key:'poison-k',restore_keys:['poison'],version:'v1'});
-            await call('GetCacheEntryDownloadURL',{key:'ctl-k',restore_keys:['ctl'],version:'v1'});
+            await call('GetCacheEntryDownloadURL',{key:'poison-k',restore_keys:['poison'],version:'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'});
+            await call('GetCacheEntryDownloadURL',{key:'ctl-k',restore_keys:['ctl'],version:'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'});
